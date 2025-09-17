@@ -79,7 +79,15 @@ public class ExtensionSourceUtils {
     AssertionUtils.getInstance().fail(ErrorCode.METADATA_MISSING, "utility", utilityName);
     throw new MojoFailureException("Code will not reach here");
   }
-
+  public TableExtensionMetadata getTableExtensionMetadata(XtendM3Metadata metadata, String tableName) throws MojoFailureException {
+        for (TableExtensionMetadata tableExtensionMetadata : metadata.getTables()) {
+            if (tableExtensionMetadata.getName().equals(tableName)) {
+                return tableExtensionMetadata;
+            }
+        }
+        AssertionUtils.getInstance().fail(ErrorCode.METADATA_MISSING, "table", tableName);
+        throw new MojoFailureException("Code will not reach here");
+  }
   public Optional<MethodSource<JavaClassSource>> getConstructor(JavaClassSource source) {
     for (MethodSource<JavaClassSource> method : source.getMethods()) {
       if (method.isConstructor()) {

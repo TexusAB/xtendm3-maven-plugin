@@ -11,4 +11,5 @@ public class XtendM3Metadata extends BaseExtensionMetadata {
   private List<ApiMetadata> apis;
   private List<UtilityExtensionMetadata> utilities;
   private List<BatchExtensionMetadata> batchPrograms;
+  private List<TableExtensionMetadata> tables;
 }
