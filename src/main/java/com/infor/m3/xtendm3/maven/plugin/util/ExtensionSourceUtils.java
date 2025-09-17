@@ -23,6 +23,7 @@ public class ExtensionSourceUtils {
 
   public TriggerExtensionMetadata getExtensionMetadata(XtendM3Metadata metadata, String extensionName) throws MojoFailureException {
     extensionName = extensionName.endsWith(".groovy") ? extensionName.substring(0, extensionName.indexOf(".groovy")) : extensionName;
+    extensionName = extensionName.substring((extensionName.lastIndexOf("-") + 1));
     for (TriggerExtensionMetadata triggerExtensionMetadata : metadata.getExtensions()) {
       if (triggerExtensionMetadata.getName().equals(extensionName)) {
         return triggerExtensionMetadata;
