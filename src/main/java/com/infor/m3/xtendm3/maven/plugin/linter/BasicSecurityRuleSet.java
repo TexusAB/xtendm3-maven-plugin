@@ -152,7 +152,7 @@ public class BasicSecurityRuleSet {
   private Map<ProgramType, List<String>> buildForbiddenApisByProgramType() {
     Map<ProgramType, List<String>> forbiddenApisByProgramType = new HashMap<>();
     List<String> forbids = new ArrayList<>();
-    forbids.add("MethodAPI");
+    //forbids.add("MethodAPI");
     forbids.add("MIAPI");
     forbids.add("TransactionAPI");
     forbiddenApisByProgramType.put(ProgramType.INTERACTIVE, forbids);
