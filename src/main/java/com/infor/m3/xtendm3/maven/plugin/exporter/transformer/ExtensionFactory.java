@@ -21,6 +21,8 @@ public interface ExtensionFactory {
       return new BatchExtensionFactory();
     } else if (type.equals(ExtensionType.UTILITY)) {
       return new UtilityExtensionFactory();
+    } else if (type.equals(ExtensionType.DYNAMICDB)) {
+        return new TableExtensionFactory();
     } else {
       return null;
     }
