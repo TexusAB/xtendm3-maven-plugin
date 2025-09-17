@@ -11,6 +11,7 @@ public class TransactionMetadata {
   private String program;
   private String description;
   private TransactionType type;
+  private String market;
   private List<TransactionFieldMetadata> inputs;
   private List<TransactionFieldMetadata> outputs;
 }
