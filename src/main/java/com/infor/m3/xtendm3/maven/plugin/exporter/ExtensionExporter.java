@@ -48,7 +48,7 @@ public class ExtensionExporter {
     if (metadata.getExtensions() != null) {
       for (TriggerExtensionMetadata triggerExtension : metadata.getExtensions()) {
         for (File extension : extensions) {
-          if (triggerExtension.getName().equals(extension.getName().substring(0, extension.getName().indexOf('.')))) {
+          if ((triggerExtension.getProgram() + "-" + triggerExtension.getName()).equals(extension.getName().substring(0, extension.getName().indexOf('.')))) {
             TriggerExtensionMetadata triggerExtensionMetadata = abstractXtendM3Mojo.getExtensionSourceUtils().getExtensionMetadata(metadata, extension.getName());
             ExtensionFactory factory = ExtensionFactory.getInstance(ExtensionType.TRIGGER);
             if (factory != null) {
