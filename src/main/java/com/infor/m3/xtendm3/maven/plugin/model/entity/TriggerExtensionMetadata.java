@@ -7,6 +7,7 @@ import java.util.List;
 @Data
 public class TriggerExtensionMetadata extends BaseExtensionMetadata {
   private String name;
+  private String program;
   private List<TriggerMetadata> triggers;
   private List<String> utilities;
   private Integer priority;
