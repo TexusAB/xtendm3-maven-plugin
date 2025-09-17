@@ -53,7 +53,7 @@ public class ExtensionExporter {
             ExtensionFactory factory = ExtensionFactory.getInstance(ExtensionType.TRIGGER);
             if (factory != null) {
               Extension ex = factory.create(triggerExtensionMetadata, extension);
-              toExport.put(triggerExtensionMetadata.getName(), ex);
+              toExport.put((ExtensionType.TRIGGER + "-" + triggerExtensionMetadata.getProgram() + "-" + triggerExtensionMetadata.getName() + "-" + triggerExtensionMetadata.getMarket()), ex);
             }
             break;
           }
@@ -69,7 +69,7 @@ public class ExtensionExporter {
               ExtensionFactory factory = ExtensionFactory.getInstance(ExtensionType.TRANSACTION);
               if (factory != null) {
                 Extension ex = factory.create(transactionExtensionMetadata, extension);
-                toExport.put(transactionExtensionMetadata.getName(), ex);
+                toExport.put((ExtensionType.TRANSACTION + "-" + transactionExtension.getProgram() + "-" + transactionExtension.getName() + "-" + transactionExtension.getMarket()), ex);
               }
               break;
             }
@@ -85,7 +85,7 @@ public class ExtensionExporter {
             ExtensionFactory factory = ExtensionFactory.getInstance(ExtensionType.BATCH);
             if (factory != null) {
               Extension ex = factory.create(batchExtensionMetadata, extension);
-              toExport.put(batchExtensionMetadata.getName(), ex);
+              toExport.put(ExtensionType.BATCH + "-" + batchExtensionMetadata.getName() + "-" + batchExtensionMetadata.getMarket(), ex);
             }
             break;
           }
@@ -100,7 +100,7 @@ public class ExtensionExporter {
             ExtensionFactory factory = ExtensionFactory.getInstance(ExtensionType.UTILITY);
             if (factory != null) {
               Extension ex = factory.create(utilityExtensionMetadata, extension);
-              toExport.put(utilityExtensionMetadata.getName(), ex);
+              toExport.put((ExtensionType.UTILITY + "-" + utilityExtensionMetadata.getName()), ex);
             }
           }
         }
