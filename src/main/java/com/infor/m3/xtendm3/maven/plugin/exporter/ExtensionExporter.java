@@ -9,6 +9,7 @@ import com.infor.m3.xtendm3.maven.plugin.model.entity.TriggerExtensionMetadata;
 import com.infor.m3.xtendm3.maven.plugin.model.entity.UtilityExtensionMetadata;
 import com.infor.m3.xtendm3.maven.plugin.model.entity.BatchExtensionMetadata;
 import com.infor.m3.xtendm3.maven.plugin.model.entity.XtendM3Metadata;
+import com.infor.m3.xtendm3.maven.plugin.model.entity.TableExtensionMetadata;
 import com.infor.m3.xtendm3.maven.plugin.model.internal.Extension;
 import com.infor.m3.xtendm3.maven.plugin.model.type.ErrorCode;
 import com.infor.m3.xtendm3.maven.plugin.model.type.ExtensionType;
@@ -106,6 +107,16 @@ public class ExtensionExporter {
         }
       }
     }
+    if (metadata.getTables() != null) {
+      for (TableExtensionMetadata tableExtension : metadata.getTables()) {
+        TableExtensionMetadata tableExtensionMetadata = abstractXtendM3Mojo.getExtensionSourceUtils().getTableExtensionMetadata(metadata, tableExtension.getName());
+        ExtensionFactory factory = ExtensionFactory.getInstance(ExtensionType.DYNAMICDB);
+        if (factory != null) {
+          Extension ex = factory.create(tableExtensionMetadata, null);
+          toExport.put((ExtensionType.DYNAMICDB + "-" + tableExtensionMetadata.getName()), ex);
+        }
+      }
+    }
     doExport(toExport);
   }
 
@@ -122,7 +133,6 @@ public class ExtensionExporter {
     String archiveName = parent + ".zip";
     new ArchiveUtils(logger).zipDirectory(Paths.get(target, archiveName).toString(), Paths.get(target, parent).toString());
   }
-
   private void write(File file, String content) throws MojoFailureException {
     try {
       Files.createDirectories(file.toPath().getParent());
